@@ -596,4 +596,59 @@
                             <div class="book-category">Essays & Poetry</div>
                             <h4>Além do Formigueiro</h4>
                             <p class="lang-pt">As verdades do poeta diante da pressa urbana.</p>
-                            <p class="lang-en">The poet's truths facing
+                            <p class="lang-en">The poet's truths facing urban haste and collective patterns.</p>
+                        </div>
+                        <div class="btn-group">
+                            <a href="https://a.co/d/0eHX3GCr" target="_blank" class="btn">Amazon</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <footer>
+            <p>© 2026 Mauricio Custarella. <span class="lang-pt">Todos os direitos reservados. | Hospedado via</span><span class="lang-en">All rights reserved. | Hosted via</span> <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.</p>
+        </footer>
+    </div>
+
+    <script>
+        function toggleLanguage() {
+            const body = document.body;
+            const toggleBtn = document.getElementById('langToggle');
+            const enElements = document.querySelectorAll('.lang-en');
+            const ptElements = document.querySelectorAll('.lang-pt');
+            const dynamicCovers = document.querySelectorAll('.dynamic-cover');
+
+            if (body.getAttribute('data-lang') === 'pt') {
+                body.setAttribute('data-lang', 'en');
+                ptElements.forEach(el => el.style.display = 'none');
+                enElements.forEach(el => el.style.display = 'block');
+                dynamicCovers.forEach(img => {
+                    if (img.dataset.en) img.src = img.dataset.en;
+                });
+                toggleBtn.innerText = 'Português (PT-BR)';
+                document.documentElement.lang = 'en';
+                document.title = 'Mauricio Custarella | Author & Researcher';
+            } else {
+                body.setAttribute('data-lang', 'pt');
+                enElements.forEach(el => el.style.display = 'none');
+                ptElements.forEach(el => el.style.display = 'block');
+                dynamicCovers.forEach(img => {
+                    if (img.dataset.pt) img.src = img.dataset.pt;
+                });
+                toggleBtn.innerText = 'English / Inglês';
+                document.documentElement.lang = 'pt-BR';
+                document.title = 'Mauricio Custarella | Autor & Pesquisador';
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            document.querySelectorAll('.lang-en').forEach(el => el.style.display = 'none');
+            document.querySelectorAll('.lang-pt').forEach(el => el.style.display = 'block');
+        });
+    </script>
+
+</body>
+</html>
